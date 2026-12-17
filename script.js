@@ -1,5 +1,5 @@
-const BOT_TOKEN = 9160737076:AAGvD4nv0NreHnuG93rMWk3UiG2L4LRgVlY
-const CHAT_ID = "5113659627"  
+const BOT_TOKEN = "9160737076:AAGvD4nv0NreHnuG93rMWk3UiG2L4LRgVlY";
+const CHAT_ID = "5113659627";
 
 // 1. Հետհաշվարկ (Countdown) — Ամեն վայրկյան թարմացնում է ժամանակը
 
