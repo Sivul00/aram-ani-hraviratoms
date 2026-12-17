@@ -1,4 +1,8 @@
+const BOT_TOKEN = 9160737076:AAGvD4nv0NreHnuG93rMWk3UiG2L4LRgVlY
+const CHAT_ID = "5113659627"  
+
 // 1. Հետհաշվարկ (Countdown) — Ամեն վայրկյան թարմացնում է ժամանակը
+
 const weddingDate = new Date("August 20, 2027 14:30:00").getTime();
 
 setInterval(function () {
@@ -24,6 +28,26 @@ document.getElementById("openBtn").addEventListener("click", function () {
 // 3. RSVP ձևի ուղարկման արձագանք
 document.getElementById("rsvpForm").addEventListener("submit", function (e) {
   e.preventDefault();
+    const inputs = this.querySelectorAll("input, select, textarea");
+  let details = "";
+  inputs.forEach(el => {
+    if (el.type === "radio" || el.type === "checkbox") {
+      if (el.checked) details += `\n✅ ${el.value || el.name}`;
+    } else if (el.value.trim() !== "") {
+      details += `\n📌 ${el.placeholder || el.name || "Տվյալ"}՝ ${el.value}`;
+    }
+  });
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: CHAT_ID,
+      text: `💌 Նոր պատասխան հրավիրատոմսից.${details}`
+    })
+  });
+
   alert("Շնորհակալություն։ Ձեր պատասխանը հաջողությամբ ուղարկվեց։");
   this.reset();
 });
