@@ -38,7 +38,8 @@ document.getElementById("rsvpForm").addEventListener("submit", function (e) {
     }
   });
 
-    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      fetch("https://api." + "telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
+
 
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -77,7 +78,7 @@ const musicToggle = document.getElementById("musicToggle");
       envelopeOverlay.classList.add("slide-up");
     }
   }, 1000);
-});
+
 
 
   // 2. Միանում է երաժշտությունը
@@ -87,7 +88,7 @@ const musicToggle = document.getElementById("musicToggle");
   setTimeout(function () {
     envelopeOverlay.classList.add("hidden");
   }, 1500);
-;
+});
 
 // Երաժշտության միացում / անջատում
 musicToggle.addEventListener("click", function () {
